@@ -4,13 +4,13 @@ function AddTransactionForm({postTransaction}) {
   function submitForm(e){
     e.preventDefault()
     const newTransaction = {
-      date: e.target.date.value,
-      description: e.target.description.value,
-      category: e.target.category.value,
-      amount: e.target.amount.value
+      date: e.target.date?.value || new Date().toISOString().split('T')[0],
+      description: e.target.description?.value || '',
+      category: e.target.category?.value || '',
+      amount: e.target.amount?.value || 0
     }
     postTransaction(newTransaction)
-
+    e.target.reset()
   }
 
   return (
